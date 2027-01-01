@@ -26,6 +26,10 @@ public class ProductsPage {
     public static final Target MENU_BUTTON = Target.the("menu button")
             .located(By.id("react-burger-menu-btn"));
 
+    /** The side menu once it has finished closing; the app adds "hidden" half a second after the page appears. */
+    public static final Target CLOSED_MENU = Target.the("closed side menu")
+            .located(By.cssSelector(".bm-menu-wrap[hidden]"));
+
     public static final Target LOGOUT_LINK = Target.the("logout link")
             .located(By.id("logout_sidebar_link"));
 

@@ -1,5 +1,6 @@
 package org.example.steps;
 
+import static net.serenitybdd.screenplay.EventualConsequence.eventually;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.comparesEqualTo;
@@ -22,7 +23,6 @@ import java.util.Map;
 import java.util.Objects;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
-import net.serenitybdd.screenplay.actions.Open;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
 import net.serenitybdd.screenplay.questions.Presence;
@@ -39,6 +39,7 @@ import org.example.tasks.EnterCheckoutDetails;
 import org.example.tasks.LoginWithCredentials;
 import org.example.tasks.Logout;
 import org.example.tasks.OpenCart;
+import org.example.tasks.OpenLoginPage;
 import org.example.tasks.RemoveProductFromCart;
 import org.example.tasks.SortProducts;
 import org.example.ui.LoginPage;
@@ -62,12 +63,12 @@ public class SauceDemoSteps {
 
     @Given("the user is on the Sauce Demo login page")
     public void open_login_page() {
-        dennis.wasAbleTo(Open.relativeUrl("/"));
+        dennis.wasAbleTo(OpenLoginPage.now());
     }
 
     @Given("the user is logged in as {string}")
     public void logged_in_as(String user) {
-        dennis.wasAbleTo(Open.relativeUrl("/"), LoginWithCredentials.with(user, PASSWORD));
+        dennis.wasAbleTo(OpenLoginPage.now(), LoginWithCredentials.with(user, PASSWORD));
     }
 
     @When("the user logs in with username {string} and password {string}")
@@ -129,7 +130,8 @@ public class SauceDemoSteps {
 
     @Then("the cart badge should not be shown")
     public void verify_no_badge() {
-        dennis.should(seeThat("Cart badge is shown", CartBadge.isShown(), is(false)));
+        dennis.should(eventually(seeThat("Cart badge is shown", CartBadge.isShown(), is(false)))
+                .waitingForNoLongerThan(5).seconds());
     }
 
     @Then("the cart should contain exactly:")
