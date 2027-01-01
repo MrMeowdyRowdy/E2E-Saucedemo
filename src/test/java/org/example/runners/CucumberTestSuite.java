@@ -1,15 +1,12 @@
 package org.example.runners;
 
-import io.cucumber.junit.CucumberOptions;
-import net.serenitybdd.cucumber.CucumberWithSerenity;
-import org.junit.runner.RunWith;
+import org.junit.platform.suite.api.IncludeEngines;
+import org.junit.platform.suite.api.SelectClasspathResource;
+import org.junit.platform.suite.api.Suite;
 
-// Default run skips @known-issue; override with -Dcucumber.filter.tags="..."
-@RunWith(CucumberWithSerenity.class)
-@CucumberOptions(
-        features = "src/test/resources/features",
-        glue = "org.example.steps",
-        tags = "not @known-issue",
-        plugin = {"pretty"}
-)
+// Glue, tags and parallelism are in src/test/resources/junit-platform.properties,
+// where -Dcucumber.filter.tags="..." can override them.
+@Suite
+@IncludeEngines("cucumber")
+@SelectClasspathResource("features")
 public class CucumberTestSuite {}
